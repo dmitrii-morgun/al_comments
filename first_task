@@ -1,0 +1,39 @@
+def check_grade(score):
+    if score >= 90:  # отличная успеваемость
+        return "Отлично"
+    elif score >= 80:  # хорошая успеваемость
+        return "Хорошо"
+    elif score >= 70:  # проходной уровень
+        return "Удовлетворительно"
+    else:  # ниже проходного балла
+        return "Неудовлетворительно"
+
+def calculate_sum(numbers):
+    total = 0  # накопитель суммы
+    for num in numbers:  # перебираем каждый элемент списка
+        total = total + num  # добавляем текущее число к сумме
+    return total
+
+print("Программа для проверки оценок")
+print("Введите баллы студента:")
+
+math_score = int(input("Математика: "))  # балл по математике
+physics_score = int(input("Физика: "))  # балл по физике
+chemistry_score = int(input("Химия: "))  # балл по химии
+
+print("Результаты:")
+print("Математика:", check_grade(math_score))  # текстовая оценка
+print("Физика:", check_grade(physics_score))
+print("Химия:", check_grade(chemistry_score))
+
+scores = [math_score, physics_score, chemistry_score]  # все три предмета в одном списке
+total = calculate_sum(scores)  # сумма баллов
+average = total / 3  # средний балл по трём предметам
+
+print("Общий балл:", total)
+print("Средний балл:", average)
+
+if average >= 80:  # порог для перевода на следующий курс
+    print("Студент переведён на следующий курс")
+else:
+    print("Студенту нужны дополнительные занятия")
